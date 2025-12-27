@@ -1,0 +1,113 @@
+═══════════════════════════════════════════════════════════════
+  HYDERABAD CIVIC GRIEVANCE TRACKER - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+✅ ALL FILES VERIFIED AND READY!
+
+📍 Your project location:
+   /Users/y.prabhukiran/Desktop/untitled folder
+
+═══════════════════════════════════════════════════════════════
+  METHOD 1: EASIEST WAY (Double-click)
+═══════════════════════════════════════════════════════════════
+
+1. Open Finder
+2. Go to Desktop → untitled folder
+3. Double-click "index.html"
+4. It will open in your browser
+
+Note: Maps won't work until you add Google Maps API key
+
+═══════════════════════════════════════════════════════════════
+  METHOD 2: USING TERMINAL (Recommended)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open Terminal
+  - Press Cmd + Space
+  - Type "Terminal" and press Enter
+
+STEP 2: Navigate to project folder
+  Type this command and press Enter:
+  
+  cd "/Users/y.prabhukiran/Desktop/untitled folder"
+
+STEP 3: Start the server
+  Type this command and press Enter:
+  
+  python3 -m http.server 8000
+
+STEP 4: Open browser
+  - Open Chrome, Safari, or Firefox
+  - Go to: http://localhost:8000
+  - You'll see the dashboard!
+
+STEP 5: Stop the server (when done)
+  - Go back to Terminal
+  - Press Ctrl + C
+
+═══════════════════════════════════════════════════════════════
+  METHOD 3: USING THE START SCRIPT
+═══════════════════════════════════════════════════════════════
+
+1. Open Terminal
+2. Type:
+   cd "/Users/y.prabhukiran/Desktop/untitled folder"
+   bash start_server.sh
+3. Follow the instructions on screen
+
+═══════════════════════════════════════════════════════════════
+  IMPORTANT: ADD GOOGLE MAPS API KEY
+═══════════════════════════════════════════════════════════════
+
+For maps to work, you need to:
+
+1. Get API key from: https://console.cloud.google.com/
+   - Enable "Maps JavaScript API"
+   - Enable "Places API"
+   - Create API key
+
+2. Edit these 3 files:
+   - index.html (line 11)
+   - submit-grievance.html (line 11)
+   - grievance-detail.html (line 11)
+
+3. Replace: YOUR_GOOGLE_MAPS_API_KEY
+   With: your actual API key
+
+═══════════════════════════════════════════════════════════════
+  VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+✅ All HTML files present (3 files)
+✅ All JavaScript files present (5 files)
+✅ CSS file present (1 file)
+✅ Documentation files present
+✅ Server script created
+✅ Files verified and ready
+
+═══════════════════════════════════════════════════════════════
+  WHAT YOU'LL SEE
+═══════════════════════════════════════════════════════════════
+
+📊 Dashboard Page (index.html)
+   - Statistics cards
+   - Interactive map
+   - List of grievances
+   - Filter options
+
+📝 Submit Page (submit-grievance.html)
+   - Form to report issues
+   - Map to select location
+   - Category selection
+
+📄 Detail Page (grievance-detail.html)
+   - Full grievance information
+   - Location map
+   - Status timeline
+
+═══════════════════════════════════════════════════════════════
+
+Need more help? Check HOW_TO_RUN.md or README.md
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Grievance | Hyderabad Civic Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBvn7_FnHPxWEcz7Ybg_nGYGuz2LYucPp8&libraries=places,geometry"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Hyderabad</span>
+                    <span class="logo-subtitle">Civic Tracker</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="submit-grievance.html" class="active">Report Issue</a>
+                <a href="#" id="userProfile">Profile</a>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <section class="form-section">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Report a Civic Issue</h1>
+                    <p>Help make Hyderabad better by reporting issues in your area</p>
+                </div>
+
+                <form id="grievanceForm" class="grievance-form">
+                    <!-- Issue Category -->
+                    <div class="form-group">
+                        <label for="category">Issue Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="potholes">Potholes</option>
+                            <option value="street-lights">Street Lights</option>
+                            <option value="sanitation">Sanitation</option>
+                            <option value="drainage">Drainage</option>
+                            <option value="waste-management">Waste Management</option>
+                            <option value="water-supply">Water Supply</option>
+                            <option value="road-repair">Road Repair</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Issue Title -->
+                    <div class="form-group">
+                        <label for="title">Issue Title *</label>
+                        <input type="text" id="title" name="title" placeholder="Brief description of the issue" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Detailed Description *</label>
+                        <textarea id="description" name="description" rows="5" placeholder="Provide detailed information about the issue..." required></textarea>
+                    </div>
+
+                    <!-- Location Map -->
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <div id="locationMap" class="location-map"></div>
+                        <div class="location-controls">
+                            <input type="text" id="locationSearch" placeholder="Search location or click on map">
+                            <button type="button" id="getCurrentLocation" class="btn-secondary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                Use Current Location
+                            </button>
+                        </div>
+                        <input type="hidden" id="latitude" name="latitude" required>
+                        <input type="hidden" id="longitude" name="longitude" required>
+                        <input type="hidden" id="address" name="address">
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reporterName">Your Name *</label>
+                            <input type="text" id="reporterName" name="reporterName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reporterEmail">Email *</label>
+                            <input type="email" id="reporterEmail" name="reporterEmail" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reporterPhone">Phone Number *</label>
+                            <input type="tel" id="reporterPhone" name="reporterPhone" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority" name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <span>Submit Grievance</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Submitting your grievance...</p>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Grievance Submitted Successfully!</h2>
+            <p>Your issue has been reported. We'll track it and keep you updated.</p>
+            <p class="grievance-id">Reference ID: <strong id="referenceId"></strong></p>
+            <button class="btn-primary" onclick="window.location.href='index.html?refresh=true'">View Dashboard</button>
+        </div>
+    </div>
+
+    <script src="submit-grievance.js"></script>
+</body>
+</html>

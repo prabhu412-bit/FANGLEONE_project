@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grievance Details | Hyderabad Civic Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBvn7_FnHPxWEcz7Ybg_nGYGuz2LYucPp8&libraries=places,geometry"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Hyderabad</span>
+                    <span class="logo-subtitle">Civic Tracker</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="submit-grievance.html">Report Issue</a>
+                <a href="#" id="userProfile">Profile</a>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="detail-container">
+            <!-- Back Button -->
+            <button class="btn-back" onclick="window.location.href='index.html'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Back to Dashboard
+            </button>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="detail-loading">
+                <div class="spinner"></div>
+                <p>Loading grievance details...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="detail-error" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <h2>Grievance Not Found</h2>
+                <p>The grievance you're looking for doesn't exist or has been removed.</p>
+                <button class="btn-primary" onclick="window.location.href='index.html'">Go to Dashboard</button>
+            </div>
+
+            <!-- Grievance Detail Content -->
+            <div id="detailContent" class="detail-content" style="display: none;">
+                <!-- Header Section -->
+                <div class="detail-header">
+                    <div class="detail-badges">
+                        <span id="categoryBadge" class="grievance-category"></span>
+                        <span id="statusBadge" class="grievance-status"></span>
+                        <span id="priorityBadge" class="priority-badge"></span>
+                    </div>
+                    <h1 id="detailTitle" class="detail-title"></h1>
+                    <div class="detail-meta">
+                        <div class="meta-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span id="detailDate"></span>
+                        </div>
+                        <div class="meta-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span id="detailAddress"></span>
+                        </div>
+                        <div class="meta-item" id="referenceIdContainer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span>ID: <strong id="referenceId"></strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="detail-map-section">
+                    <h2>Location</h2>
+                    <div id="detailMap" class="detail-map"></div>
+                </div>
+
+                <!-- Description Section -->
+                <div class="detail-section">
+                    <h2>Description</h2>
+                    <p id="detailDescription" class="detail-description"></p>
+                </div>
+
+                <!-- Reporter Information -->
+                <div class="detail-section">
+                    <h2>Reporter Information</h2>
+                    <div class="reporter-info">
+                        <div class="info-item">
+                            <label>Name</label>
+                            <p id="reporterName"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="reporterEmail"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Phone</label>
+                            <p id="reporterPhone"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Timeline -->
+                <div class="detail-section">
+                    <h2>Status Timeline</h2>
+                    <div id="statusTimeline" class="status-timeline">
+                        <!-- Timeline items will be added here -->
+                    </div>
+                </div>
+
+                <!-- Update Status Section -->
+                <div class="detail-section update-status-section">
+                    <h2>Update Status</h2>
+                    <div class="update-status-form">
+                        <div class="form-group">
+                            <label for="updateStatus">Change Status</label>
+                            <select id="updateStatus" class="form-select">
+                                <option value="">Select New Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateNote">Add Note/Comment</label>
+                            <textarea id="updateNote" class="form-textarea" rows="4" placeholder="Add a note about the status update (optional)..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateBy">Updated By</label>
+                            <input type="text" id="updateBy" class="form-input" placeholder="Your name (optional)" />
+                        </div>
+                        <button class="btn-primary" id="updateStatusBtn" onclick="updateGrievanceStatus()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Update Status
+                        </button>
+                        <div id="updateMessage" class="update-message"></div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="detail-actions">
+                    <button class="btn-secondary" onclick="shareGrievance()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Share
+                    </button>
+                    <button class="btn-primary" onclick="window.location.href='submit-grievance.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Report Similar Issue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="grievance-detail.js"></script>
+</body>
+</html>
